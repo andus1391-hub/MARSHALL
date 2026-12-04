@@ -33,3 +33,36 @@ if ($('#heritage-toggle')) $('#heritage-toggle').onclick = () => { paused = !pau
 heritageState();
 
 const dialog = $('dialog'); function openDialog(title, text) { dialog.querySelector('h2').textContent = title; dialog.querySelector('p').textContent = text; dialog.showModal() } $('.dialog-close').onclick = () => dialog.close(); dialog.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close() } }); $('#detail-open').onclick = () => openDialog('WILLEN II', '17시간 이상의 무선 재생 시간.\n한번 충전으로 아침부터 늦은 밤까지 음악과 함께하세요.\n이 페이지는 Marshall 브랜드 메인 시안의 인터랙션 프로토타입입니다.'); $$('.legal').forEach(b => b.onclick = () => openDialog(b.dataset.title, '본 페이지는 디자인 시안의 구현 결과입니다. 회원가입, 구매 및 이메일 수집 기능은 연결되어 있지 않습니다.')); $('form').onsubmit = e => { e.preventDefault(); $('.form-message').textContent = '시안 미리보기입니다. 이메일은 수집되거나 전송되지 않습니다.' };
+
+// 모바일 햄버거 메뉴
+const mobileHeader = document.querySelector('header');
+const menuToggle = document.querySelector('.menu-toggle');
+
+function setMobileMenu(isOpen) {
+    mobileHeader.classList.toggle('menu-open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? '메뉴 닫기' : '메뉴 열기'
+    );
+}
+
+menuToggle.addEventListener('click', () => {
+    setMobileMenu(
+        !mobileHeader.classList.contains('menu-open')
+    );
+});
+
+// 메뉴 선택 시 자동 닫기
+document.querySelectorAll('header nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        setMobileMenu(false);
+    });
+});
+
+// PC 화면으로 전환 시 메뉴 초기화
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 740) {
+        setMobileMenu(false);
+    }
+});
