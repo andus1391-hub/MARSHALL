@@ -1269,22 +1269,22 @@ dialog p {
 /* PC 커스텀 마우스 커서 */
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
     body {
-        cursor: url("/images/cursor.png") 12 12, auto;
+        cursor: url("../images/cursor.png") 12 12, auto;
     }
 
     a,
     button {
-        cursor: url("/images/cursor.png") 12 12, pointer;
+        cursor: url("../images/cursor.png") 12 12, pointer;
     }
 
     /* 이미지와 영상 위에서는 아이보리 커서 */
     img:hover,
     video:hover {
-        cursor: url("/images/cursor_hover.png") 12 12, auto;
+        cursor: url("../images/cursor_hover.png") 12 12, auto;
     }
 
     header img:hover {
-        cursor: url("/images/cursor.png") 12 12, pointer;
+        cursor: url("../images/cursor_hover.png") 12 12, pointer;
 
     }
 
