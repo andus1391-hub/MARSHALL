@@ -34,7 +34,7 @@ body {
     color: var(--ink);
     font-family: Pretendard, sans-serif;
     font-size: 16px;
-    cursor: url('/images/speaker/cursor.png') 4 4, auto
+    cursor: url('../images/speaker/cursor.png') 4 4, auto
 }
 
 button,
@@ -446,7 +446,7 @@ p {
     height: 900px;
     overflow: hidden;
     clip-path: inset(0);
-    background-image: url(/images/speaker/section4.png);
+    background-image: url(../images/speaker/section4.png);
     background-position: center calc(50% + 100px);
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -1204,7 +1204,7 @@ footer {
 /* Exact reference cursor rules: custom cursor only on fine-pointer desktop. */
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
     body {
-        cursor: url('/images/speaker/cursor.png') 12 12, auto;
+        cursor: url('../images/speaker/cursor.png') 12 12, auto;
     }
 
     a,
@@ -1214,7 +1214,7 @@ footer {
 
     img:hover,
     video:hover {
-        cursor: url('/images/speaker/cursor_hover.png') 12 12, auto;
+        cursor: url('../images/speaker/cursor_hover.png') 12 12, auto;
     }
 
     header a,
